@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverse Quality</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">Rq</div>
+        <div>
+          <div class="title">Reverse Quality</div>
+          <div class="subtitle">Video quality enhancer</div>
+        </div>
+      </div>
+      <div class="pill">Dark • Silver Edition</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel hero">
+        <h1>Importiere ein exportiertes Video und mache es cleaner.</h1>
+        <p>
+          Schärfer, mehr FPS, höhere Bitrate und glattere Übergänge – in einem
+          dunklen, silbernen Premium-Design.
+        </p>
+
+        <div class="dropzone" id="dropzone">
+          <div class="drop-icon">⬆</div>
+          <div class="drop-title">Video importieren</div>
+          <div class="drop-text">MP4, MOV, MKV, WEBM, AVI</div>
+          <button class="btn primary" id="pickVideoBtn">Datei auswählen</button>
+        </div>
+
+        <div class="file-card" id="fileCard">
+          <div class="file-label">Ausgewählte Datei</div>
+          <div class="file-name" id="fileName">Noch keine Datei geladen</div>
+          <div class="file-meta" id="fileMeta">—</div>
+        </div>
+      </section>
+
+      <section class="panel settings">
+        <h2>Settings</h2>
+
+        <div class="grid">
+          <label>
+            <span>Schärfe</span>
+            <select id="sharpness">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="ultra">Ultra</option>
+            </select>
+          </label>
+
+          <label>
+            <span>FPS</span>
+            <select id="fps">
+              <option value="30">30 FPS</option>
+              <option value="60" selected>60 FPS</option>
+              <option value="120">120 FPS</option>
+              <option value="144">144 FPS</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Bitrate</span>
+            <select id="bitrate">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high" selected>High</option>
+              <option value="max">Max</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Cleanup</span>
+            <select id="cleanup">
+              <option value="none">None</option>
+              <option value="mild" selected>Mild</option>
+              <option value="strong">Strong</option>
+            </select>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="motionBlur" checked />
+            <span>Motion Blur / Motion Smoothing</span>
+          </label>
+        </div>
+
+        <div class="preview">
+          <div class="preview-box">
+            <div class="preview-label">Preview</div>
+            <div class="preview-body">
+              <div class="preview-before">Before</div>
+              <div class="preview-after">After</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn secondary" id="pickOutputBtn">Output wählen</button>
+          <button class="btn primary" id="processBtn">Export starten</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-text" id="statusText">Bereit.</div>
+          <pre class="log" id="log"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
